@@ -46,6 +46,19 @@
       "category": "Authoring"
     },
     {
+      "name": "create-marketplace",
+      "source": {
+        "source": "local",
+        "path": "./skills/create-marketplace"
+      },
+      "sourceHash": "sha256:0a4d6b006f30f7956fdec53db65fdefc6178a63476529ae9d8d5dcc4b03055d8",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Authoring"
+    },
+    {
       "name": "apple-native-transcribe",
       "source": {
         "source": "local",
