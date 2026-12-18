@@ -13,10 +13,15 @@ the existing plugin shape and prefer the local pattern.
 - Put human-facing docs at the repo root, plugin root, or `docs/`.
 - Do not add installer provenance files to new personal plugins unless a future
   Cowork installer requires them.
-- Validate changed skills with UTF-8 enabled on Windows:
+- Validate changed skills, plugins, runtime contract, and marketplace hashes
+  with the repo's standalone Node scripts (no Bun required):
 
   ```powershell
-  python -X utf8 "$env:USERPROFILE\.cowork\skills\.system\skill-creator\scripts\quick_validate.py" .\plugins\<plugin-name>\skills\<skill-name>
+  node .\skills\create-skill\scripts\validate-skill.mjs .\plugins\<plugin-name>\skills\<skill-name>
+  node .\skills\create-plugin\scripts\validate-plugin.mjs .\plugins\<plugin-name>
+  node .\scripts\check-runtime-contract.mjs
+  node .\skills\create-marketplace\scripts\validate-marketplace.mjs
+  node .\scripts\update-source-hashes.mjs --check
   ```
 
 ## Repository Shape

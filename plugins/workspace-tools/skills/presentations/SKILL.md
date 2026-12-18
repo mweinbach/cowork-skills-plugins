@@ -22,21 +22,26 @@ Use artifact-tool presentation JSX only. The bundled Cowork runtime provides
 Do not require or import a separate presentation runtime package. PPTX
 export/render behavior must be accessed through artifact-tool.
 
-For generated raster images or reference comps, use the Cowork imagegen tool.
-Bundled scripts may write imagegen prompt files, but must not call external
-image APIs or read API keys.
+Cowork does not ship a built-in `imagegen` tool. If an image-generation tool is
+available in the session (for example via a connected MCP server), you may use
+it for generated raster images or reference comps; otherwise rely on
+user-provided or verified source assets, or build editable shapes and diagrams
+instead. Bundled scripts may write imagegen prompt files, but must not call
+external image APIs or read API keys.
 
-Thread-scoped paths:
+Run-scoped scratch paths (`COWORK_THREAD_ID` is not set by default in Cowork, so
+the `manual-...` fallback is expected and matches the safety check in
+`scripts/cleanup_presentation_workspace.mjs`):
 
 - `SKILL_DIR=<absolute path to the installed Presentations skill>`
-- `THREAD_ID=${COWORK_THREAD_ID:-manual-<timestamp-or-short-random-suffix>}`
-- `WORKSPACE=$PWD/outputs/$THREAD_ID/presentations/<task-slug>`
+- `RUN_ID=${COWORK_THREAD_ID:-manual-<timestamp-or-short-random-suffix>}`
+- `WORKSPACE=$PWD/outputs/$RUN_ID/presentations/<task-slug>`
 - `SLIDES_DIR=$WORKSPACE/slides`
 - `PREVIEW_DIR=$WORKSPACE/preview`
 - `LAYOUT_DIR=$WORKSPACE/layout`
 - `ASSET_DIR=$WORKSPACE/assets`
 - `QA_DIR=$WORKSPACE/qa`
-- `OUTPUT_DIR=<user-provided output dir if any, otherwise $WORKSPACE/output>`
+- `OUTPUT_DIR=<user-provided output dir if any, otherwise a clean workspace folder or $WORKSPACE/output>`
 - `FINAL_PPTX=$OUTPUT_DIR/<relevant-deck-title-slug>.pptx`
 
 Use absolute paths in commands and handoffs. Keep all generated planning text
@@ -53,8 +58,9 @@ requested deliverable. Do not use generic filenames such as `output.pptx`,
 Never use OS temp folders, a shared scratch folder such as
 `.presentation_workspaces`, `presentation-workspaces`,
 `presentation_workspaces`, `out`, or a bare repo-local deck slug unless the path
-is under `outputs/$THREAD_ID/presentations/`. If `COWORK_THREAD_ID` is
-unavailable, generate a manual id with timestamp plus a short random suffix.
+is under `outputs/$RUN_ID/presentations/`. Always use a `manual-<timestamp>-<short-random-suffix>`
+id when `COWORK_THREAD_ID` is unset so `cleanup_presentation_workspace.mjs` accepts
+the workspace and removes scratch files cleanly.
 
 ## North Star
 
@@ -720,8 +726,8 @@ deletes scratch artifacts from the current thread-scoped `$WORKSPACE`:
   intentionally embedded in or required to regenerate the final deck.
 - If the user explicitly asks for QA artifacts, keep only the requested
   artifacts and mention that they were retained.
-- Never delete sibling folders under `outputs/$THREAD_ID/presentations/` or any
-  other thread's workspace.
+- Never delete sibling folders under `outputs/$RUN_ID/presentations/` or any
+  other run's workspace.
 
 If `$OUTPUT_DIR` is outside `$WORKSPACE`, the cleanup helper deletes
 `$WORKSPACE` and does not clean the external output directory. That external

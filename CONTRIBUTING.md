@@ -83,17 +83,22 @@ Each new plugin should also be added to `.agents/plugins/marketplace.json`:
 
 ## Validation Commands
 
-Validate all current skills:
+Validate all current plugins, skills, and the marketplace catalog:
 
 ```powershell
 Get-ChildItem .\plugins -Directory | ForEach-Object {
+  node .\skills\create-plugin\scripts\validate-plugin.mjs $_.FullName
   Get-ChildItem "$($_.FullName)\skills" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
-    python -X utf8 "$env:USERPROFILE\.cowork\skills\.system\skill-creator\scripts\quick_validate.py" $_.FullName
+    node .\skills\create-skill\scripts\validate-skill.mjs $_.FullName
   }
 }
+Get-ChildItem .\skills -Directory | ForEach-Object {
+  node .\skills\create-skill\scripts\validate-skill.mjs $_.FullName
+}
+node .\scripts\check-runtime-contract.mjs
+node .\skills\create-marketplace\scripts\validate-marketplace.mjs
+node .\scripts\update-source-hashes.mjs --check
 ```
-
-If your validator is installed somewhere else locally, use that real path.
 
 ## Documentation Rules
 

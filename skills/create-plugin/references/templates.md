@@ -116,4 +116,4 @@ Each declared skills path must exist and stay inside the root.
 ## Reminders
 - The manifest is strict — only the keys in `schema.md` are allowed; any others are rejected.
 - When `skills` is **declared**, the directory must exist; omit it to default to `./skills/`.
-- After scaffolding, run `bun ~/.cowork/skills/create-plugin/scripts/validate-plugin.ts <root>`.
+- After scaffolding, run `node ~/.cowork/skills/create-plugin/scripts/validate-plugin.mjs <root>`.

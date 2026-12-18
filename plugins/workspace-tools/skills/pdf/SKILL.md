@@ -14,54 +14,30 @@ description: "Read, create, inspect, render, and verify PDF files where visual l
 ## Workflow
 
 1. Prefer visual review: render PDF pages to PNGs and inspect them.
-   - Use `pdftoppm` from the bundled runtime or system Poppler when available.
-   - If unavailable, install Poppler or ask the user to review the output locally.
+   - Use `pdftoppm` from the Cowork-managed runtime (`COWORK_RUNTIME_POPPLER_BIN`, on `PATH`).
+   - If unavailable, report a Cowork runtime setup blocker rather than installing packages or falling back to an unverified binary.
 2. Use `reportlab` to generate PDFs when creating new documents.
 3. Use `pdfplumber` or `pypdf` for text extraction and quick checks; do not rely on text extraction for layout fidelity.
 4. After each meaningful update, re-render pages and verify alignment, spacing, and legibility.
 
 ## Temp And Output Conventions
 
-- Use `tmp/pdfs/` for intermediate files; delete them when done.
-- Write final artifacts under `output/pdf/` when working in this repo.
+- Write intermediate rendered PNGs to a dedicated temporary/scratch directory and remove them when done (unless the user asks for them).
+- Write final PDFs to the user-requested path, or to a concise, descriptive location inside the active workspace without inventing generic top-level `tmp/` or `output/` folders unless the workspace already uses them.
 - Keep filenames stable and descriptive.
 
 ## Dependencies
 
-Prefer the Codex bundled workspace/runtime dependencies when available. The primary runtime is expected to include:
+Use the sealed, read-only Cowork-managed artifact runtime. Do not install packages into it, run `uv` (not bundled), or mutate global/system Python. The managed runtime is expected to provide:
 
 - Python packages: `reportlab`, `pdfplumber`, `pypdf`
-- Rendering tools: `pdftoppm` and `pdfinfo` from Poppler
+- Rendering tools: `pdftoppm` and `pdfinfo` from Poppler (via `COWORK_RUNTIME_POPPLER_BIN` / `PATH`)
 
-If a dependency is missing, install only what is needed.
-
-Python packages:
-
-```bash
-uv pip install reportlab pdfplumber pypdf
-```
-
-If `uv` is unavailable:
-
-```bash
-python3 -m pip install reportlab pdfplumber pypdf
-```
-
-System tools for rendering:
-
-```bash
-# macOS (Homebrew)
-brew install poppler
-
-# Ubuntu/Debian
-sudo apt-get install -y poppler-utils
-```
-
-If installation is not possible in this environment, tell the user which dependency is missing and how to install it locally.
+If a required dependency or Poppler binary is missing, stop and report a Cowork runtime setup issue so the user can reinstall or roll back the managed runtime.
 
 ## Environment
 
-No required environment variables.
+- `COWORK_RUNTIME_POPPLER_BIN` — managed Poppler binary directory (also prepended to `PATH` when the runtime is active).
 
 ## Rendering Command
 

@@ -147,4 +147,4 @@ three shapes — pick one:
 - Every MCP server entry includes a `type` (`stdio`, `http`, or `sse`).
 - No secrets committed in `.mcp.json` — use `auth` with a credential reference.
 - Both files resolve inside the plugin root.
-- Run `scripts/validate-plugin.ts` after adding either file.
+- Run `node .../scripts/validate-plugin.mjs` after adding either file.

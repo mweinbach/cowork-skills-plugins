@@ -38,7 +38,7 @@ Directory:
 ├── references/
 │   └── <topic>.md
 ├── scripts/
-│   └── <tool>.ts
+│   └── <tool>.mjs
 └── assets/
     └── <template-or-boilerplate>
 ```
@@ -65,13 +65,13 @@ allowed-tools: "bash, read, glob, grep"
 
 1. <Step.>
 2. <Step that points at a reference: see `references/<topic>.md`.>
-3. <Step that runs a bundled script: `bun scripts/<tool>.ts <args>`.>
+3. <Step that runs a bundled script: `node scripts/<tool>.mjs <args>`.>
 4. <Step that copies an asset into output: `cp assets/<file> <dest>`.>
 5. <Validate / deliver.>
 
 ## Resources
 - **`references/<topic>.md`** — <what it contains and when to read it>.
-- **`scripts/<tool>.ts`** — <what it does>.
+- **`scripts/<tool>.mjs`** — <what it does>.
 - **`assets/<file>`** — <what it's used for in the output>.
 ```
 
@@ -93,4 +93,4 @@ interface:
   default_prompt: "<a starter prompt>"
 ```
 
-After scaffolding, always run `bun ~/.cowork/skills/create-skill/scripts/validate-skill.ts <dir>`.
+After scaffolding, always run `node ~/.cowork/skills/create-skill/scripts/validate-skill.mjs <dir>`.

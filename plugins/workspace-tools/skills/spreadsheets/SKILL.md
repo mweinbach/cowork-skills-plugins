@@ -25,7 +25,7 @@ Read `charts.md` when creating or editing substantive charts, dashboards, or cha
 - Do not mention internal tooling or support artifacts such as builders, rendered previews, JSON/CSV/log files, or scratch files unless explicitly requested.
 - Do not use alternate workbook creation/editing libraries such as `openpyxl`, `xlsxwriter`, or `pandas.ExcelWriter` unless the user explicitly asks for a non-artifact-tool fallback.
 - For analysis outside workbook authoring, use JS or spreadsheet formulas when sufficient. If Python is needed, use bundled Python libraries, save JSON/CSV intermediates, and have the JS builder create the workbook. Keep auditable/user-editable calculations as formulas.
-- For nontrivial work, use `update_plan`: build quickly, verify/render, repair meaningful issues, then finalize without long polish loops. Incrementally rendering your work and assessing overall aesthetics, formatting and correctness along the way is very important (rigorously inspect the output and be confident in quality), but do not get stuck in a long render-verify loop. As part of your plan, think about the best practices and conventions to follow for the specific type of spreadsheet you're creating and the best way to structure the workbook for readability and usability.
+- For nontrivial work, use `todoWrite` (or `taskUpdate` if inside Task mode): build quickly, verify/render, repair meaningful issues, then finalize without long polish loops. Incrementally rendering your work and assessing overall aesthetics, formatting and correctness along the way is very important (rigorously inspect the output and be confident in quality), but do not get stuck in a long render-verify loop. As part of your plan, think about the best practices and conventions to follow for the specific type of spreadsheet you're creating and the best way to structure the workbook for readability and usability.
 
 # Domain Requirements
 Read these domain templates only when the request clearly relates to the domain:
@@ -88,7 +88,7 @@ Do not loop indefinitely on similar failures.
 Complete only when:
 - Workbook content is populated and formulas compute.
 - No obvious formula errors in key scanned ranges (no bad refs/off-by-one/circular errors).
-- `.xlsx` saved to `outputs/<unique_thread_id>/`.
+- `.xlsx` saved to the user-requested path (or a concise, descriptive path inside the workspace, with no stray scratch files left behind).
 - Layout is organized, legible, and aligned to request style (or default formatting baseline).
 
 # Verification Rules
@@ -448,7 +448,7 @@ grid.conditionalFormats.add("colorScale", {
 
 ### Threaded Comments
 Follow this exact API when adding a note or comment:
-- Required: First, always first call set_self to create an author `workbook.comments.setSelf({"displayName": "ChatGPT"})`
+- Required: First, always first call set_self to create an author `workbook.comments.setSelf({"displayName": "Cowork"})`
 - Create a new thread with a single comment: `const thread = workbook.comments.addThread({"cell": sheet.getRange("E2")}, "Source: <website>")`
 - To reply to a threaded comment: `thread.addReply("This is a reply to the comment")`
 - To resolve/re-open a thread: `thread.resolve()`, `thread.reopen()`

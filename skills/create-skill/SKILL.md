@@ -97,10 +97,10 @@ Reference every resource you add from the body so the agent knows it exists.
 Run the bundled validator against the new skill directory and fix every reported error:
 
 ```bash
-bun ~/.cowork/skills/create-skill/scripts/validate-skill.ts <path-to-new-skill-dir>
+node ~/.cowork/skills/create-skill/scripts/validate-skill.mjs <path-to-new-skill-dir>
 ```
 
-(Adjust the script path if this skill is installed in a project or built-in tier.) It applies the
+(Standalone script: no dependencies, runs under `node` from the Cowork-managed runtime or `bun`. Adjust the script path if this skill is installed in a project or built-in tier.) It applies the
 same rules the loader applies — frontmatter parsing, the `name` regex, `name == directory`, length
 limits, and string-only `metadata` values. A clean PASS means the skill will be discovered and
 loaded. Then confirm discovery: the skill should appear in the skill list and resolve on an
@@ -146,7 +146,7 @@ To improve or fix a skill, edit its files in place and re-validate:
    renaming both the directory and the frontmatter `name`** (and updating `triggers` and anything
    that references it). Leave `.cowork-skill.json` in place for a live installed copy, but do not
    commit it to a marketplace source package.
-5. **Re-validate.** Run `scripts/validate-skill.ts` against the directory for a clean PASS, then
+5. **Re-validate.** Run `node .../scripts/validate-skill.mjs` against the directory for a clean PASS, then
    re-invoke the skill to confirm the new behavior.
 6. **Refresh marketplace hashes when applicable.** If the skill is listed in
    `.agents/plugins/marketplace.json`, run `node scripts/update-source-hashes.mjs` and then
@@ -169,7 +169,7 @@ description: "Use when ... . Triggers on: 'phrase one', 'phrase two'."
 - **`references/authoring.md`** — methodology: progressive disclosure, writing trigger-rich
   descriptions, imperative style, when to add references/scripts/assets, common mistakes.
 - **`references/templates.md`** — copy-ready minimal and full `SKILL.md` plus directory layouts.
-- **`scripts/validate-skill.ts`** — the validator from step 6.
+- **`scripts/validate-skill.mjs`** — the standalone validator from step 6 (runs under `node` or `bun`).
 
 To author a skill *inside a plugin* (under a plugin's `skills/` directory), follow this same skill
 for each `SKILL.md`, then use the `create-plugin` skill for the surrounding manifest.

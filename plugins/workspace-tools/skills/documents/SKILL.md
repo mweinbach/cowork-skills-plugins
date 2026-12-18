@@ -1,11 +1,11 @@
 ---
 name: documents
-description: Create, edit, redline, and comment on `.docx` files inside the container, with a strict render-and-verify workflow. Use `render_docx.py` to generate page PNGs (and optional PDF) for visual QA, then iterate until layout is flawless before delivering the final DOCX.
+description: Create, edit, redline, and comment on `.docx` files in the Cowork workspace using the managed runtime, with a strict render-and-verify workflow. Use `render_docx.py` to generate page PNGs (and optional PDF) for visual QA, then iterate until layout is flawless before delivering the final DOCX.
 ---
 
 # Documents Skill (Read • Create • Edit • Redline • Comment)
 
-Use this skill when you need to create or modify `.docx` files **in this container environment** and verify them visually.
+Use this skill when you need to create or modify `.docx` files **using the Cowork-managed artifact runtime** and verify them visually.
 
 ## Tools + Contract
 
@@ -346,13 +346,13 @@ This is a quick index so you can jump from a helper script to the right task gui
 Use the packaged renderer (dedicated LibreOffice profile + writable HOME):
 
 ```bash
-python render_docx.py /mnt/data/input.docx --output_dir /mnt/data/out
+python render_docx.py "<workspace>/input.docx" --output_dir "<scratch-dir>/out"
 # macOS/Cowork desktop:
-env TMPDIR=/private/tmp python render_docx.py /mnt/data/input.docx --output_dir /mnt/data/out
+env TMPDIR=/private/tmp python render_docx.py "<workspace>/input.docx" --output_dir "<scratch-dir>/out"
 # If debugging LibreOffice:
-python render_docx.py /mnt/data/input.docx --output_dir /mnt/data/out --verbose
+python render_docx.py "<workspace>/input.docx" --output_dir "<scratch-dir>/out" --verbose
 # Optional: also write <input_stem>.pdf to --output_dir (for debugging/archival):
-python render_docx.py /mnt/data/input.docx --output_dir /mnt/data/out --emit_pdf
+python render_docx.py "<workspace>/input.docx" --output_dir "<scratch-dir>/out" --emit_pdf
 ```
 
 Then inspect the generated `page-<N>.png` files.

@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./plugins/workspace-tools"
       },
-      "sourceHash": "sha256:ea7e1dd52f039ad5bb6639bdfe576b44e8664b761cc63ba260c7d9c2430cbdfe",
+      "sourceHash": "sha256:6a9cb5423b15f440b1055239a066db6e2774b18d16b9fa85d8301e245998adc4",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
@@ -25,7 +25,7 @@
         "source": "local",
         "path": "./skills/create-skill"
       },
-      "sourceHash": "sha256:d43ba256736e5d2c03fecb03a7ead30bf69e2ba7904ab138a930e6fa3b996c58",
+      "sourceHash": "sha256:1b68482e355a20c08693797d3f355aa9adadfafb69dbbc5b7d6c28aff12ade68",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "NONE"
@@ -38,7 +38,7 @@
         "source": "local",
         "path": "./skills/create-plugin"
       },
-      "sourceHash": "sha256:82d86d7622aa5ee82669886567a1acac11c83eef4eb3368e3d1c6e5fa1343212",
+      "sourceHash": "sha256:75be7709fcb2ae1285b90845ed7c39338dae00e0a6bd17c91e46aee6de12863b",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "NONE"

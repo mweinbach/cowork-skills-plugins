@@ -100,18 +100,21 @@ Keep `source.path` relative to the repository root.
 
 ## Validation
 
-Validate changed skills with UTF-8 enabled on Windows:
+Validate all plugins, bundled skills, standalone skills, and the marketplace
+catalog using the repository's standalone Node validators (no Bun required):
 
 ```powershell
 Get-ChildItem .\plugins -Directory | ForEach-Object {
+  node .\skills\create-plugin\scripts\validate-plugin.mjs $_.FullName
   Get-ChildItem "$($_.FullName)\skills" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
-    python -X utf8 "$env:USERPROFILE\.cowork\skills\.system\skill-creator\scripts\quick_validate.py" $_.FullName
+    node .\skills\create-skill\scripts\validate-skill.mjs $_.FullName
   }
 }
+Get-ChildItem .\skills -Directory | ForEach-Object {
+  node .\skills\create-skill\scripts\validate-skill.mjs $_.FullName
+}
+node .\skills\create-marketplace\scripts\validate-marketplace.mjs
 ```
-
-If your local validator still lives under another app directory, use that real
-validator path. The skill format is the same; the repo naming is Cowork.
 
 Runtime-dependent helpers must use the public `COWORK_RUNTIME_*` environment
 contract. In particular, resolve Node packages through

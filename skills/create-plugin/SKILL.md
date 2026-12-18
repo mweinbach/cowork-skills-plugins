@@ -93,10 +93,10 @@ the same frontmatter rules apply (kebab-case `name` equal to the skill's directo
 Run the bundled validator against the plugin root and fix every error:
 
 ```bash
-bun ~/.cowork/skills/create-plugin/scripts/validate-plugin.ts <path-to-plugin-root>
+node ~/.cowork/skills/create-plugin/scripts/validate-plugin.mjs <path-to-plugin-root>
 ```
 
-(Adjust the script path if installed in another tier.) It applies the same rules the loader applies:
+(Standalone script: no dependencies, runs under `node` from the Cowork-managed runtime or `bun`. Adjust the script path if installed in another tier.) It applies the same rules the loader applies:
 strict manifest keys, kebab-case `name`, `mcpServers`/`apps` as path strings, every declared path
 resolving **inside** the root, and each bundled `skills/*/SKILL.md` passing the skill checks. A
 clean PASS means the plugin will load and its skills will register as `<plugin-name>:<skill-name>`.
@@ -136,7 +136,7 @@ To change a plugin, edit its files in place and re-validate:
 5. **On renaming.** Changing the manifest `name` changes how the plugin's skills are namespaced
    (`<name>:<skill-name>`); keep it kebab-case. Unlike a skill, a plugin's root directory name need
    not equal its `name`. Keep every declared path inside the root.
-6. **Re-validate.** Run `scripts/validate-plugin.ts` against the plugin root and fix every error.
+6. **Re-validate.** Run `node .../scripts/validate-plugin.mjs` against the plugin root and fix every error.
 7. **Refresh marketplace hashes when applicable.** If the plugin is listed in
    `.agents/plugins/marketplace.json`, run `node scripts/update-source-hashes.mjs` and then
    `node scripts/update-source-hashes.mjs --check` from the marketplace repo root.
@@ -157,4 +157,4 @@ To change a plugin, edit its files in place and re-validate:
 - **`references/mcp-and-apps.md`** — bundling MCP servers (`.mcp.json`) and apps (`.app.json`):
   exact schemas, transports, auth, and worked examples.
 - **`references/templates.md`** — minimal and full plugin layouts, copy-ready.
-- **`scripts/validate-plugin.ts`** — the validator from step 6.
+- **`scripts/validate-plugin.mjs`** — the standalone validator from step 6 (runs under `node` or `bun`).
