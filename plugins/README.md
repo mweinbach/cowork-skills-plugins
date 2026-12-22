@@ -5,9 +5,7 @@ with a `.cowork-plugin/plugin.json` manifest.
 
 Current plugins:
 
-- `documents`
-- `presentations`
-- `spreadsheets`
+- `workspace-tools`: skills for documents, PDFs, presentations, and spreadsheets
 
 Expected minimum shape:
 

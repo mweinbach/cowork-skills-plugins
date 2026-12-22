@@ -19,7 +19,8 @@ discovery root.
 
 - `plugins/workspace-tools` bundles the `documents`, `pdf`, `presentations`, and
   `spreadsheets` skills for creating, editing, analyzing, and verifying common
-  workspace artifacts.
+  workspace artifacts. Newer versions of Cowork have these built in. See
+  [its README](plugins/workspace-tools/README.md) for how one plugin serves both.
 
 ## Repository Layout
 

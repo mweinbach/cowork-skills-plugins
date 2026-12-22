@@ -69,4 +69,6 @@ scripts/add_tracked_replacements.py
 scripts/redact_docx.py
 scripts/set_protection.py
 SKILL.md
+native/guide.md
+older-cowork.md
 render_docx.py

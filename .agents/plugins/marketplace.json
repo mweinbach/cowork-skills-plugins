@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./plugins/workspace-tools"
       },
-      "sourceHash": "sha256:6a9cb5423b15f440b1055239a066db6e2774b18d16b9fa85d8301e245998adc4",
+      "sourceHash": "sha256:c65c3c128c9855b4e35070cbd1b255bb1cedca6df5d0cc4da0f15b7013fbd629",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"

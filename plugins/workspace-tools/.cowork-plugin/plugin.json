@@ -1,6 +1,6 @@
 {
   "name": "workspace-tools",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Create, edit, analyze, and verify documents, PDFs, presentations, and spreadsheets.",
   "author": {
     "name": "Cowork"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Workspace Tools",
     "shortDescription": "Create and edit documents, PDFs, presentations, and spreadsheets",
-    "longDescription": "A marketplace productivity plugin with document, PDF, presentation, and spreadsheet skills for creating, editing, analyzing, and visually verifying workspace artifacts.",
+    "longDescription": "Document, PDF, presentation, and spreadsheet skills. Newer versions of Cowork have these skills built in and do not need this plugin. Older versions use its scripts together with the Cowork runtime.",
     "developerName": "Cowork",
     "category": "Productivity",
     "capabilities": [

@@ -35,9 +35,20 @@ for (const skillName of expectedSkills) {
   const source = await fs.readFile(skillPath, "utf8").catch(() => null);
   if (!source?.startsWith("---")) {
     errors.push(`workspace-tools must include a valid ${skillName}/SKILL.md.`);
+    continue;
+  }
+  // The same skill serves Cowork versions with and without their own Office and PDF tools.
+  for (const guide of ["native/guide.md", "older-cowork.md"]) {
+    if (!source.includes(`](${guide})`)) errors.push(`${skillName}/SKILL.md must link to ${guide}.`);
+    const text = await fs.readFile(path.join(path.dirname(skillPath), guide), "utf8").catch(() => "");
+    if (!text.trim()) errors.push(`${skillName}/${guide} is missing or empty.`);
+    if (guide === "native/guide.md" && text.includes("COWORK_RUNTIME_")) {
+      errors.push(`${skillName}/${guide} must not depend on the Cowork runtime.`);
+    }
   }
 }
 
+// Cowork 1.4.0 and older run these scripts with a runtime that has LibreOffice and Poppler.
 for (const relativePath of requiredHelpers) {
   const source = await fs.readFile(path.join(pluginRoot, ...relativePath.split("/")), "utf8");
   if (!source.includes("COWORK_RUNTIME_NODE_MODULES")) {
